@@ -20,7 +20,7 @@ public abstract class TestFixture : IDisposable
     .Traverse(x => x.ParentDirectory)
     .First(x => x
       .GetFiles()
-      .Any(y => y.Extension.Equals("sln", StringComparison.InvariantCultureIgnoreCase))); 
+      .Any(y => y.ExtensionEquals("sln"))); 
 
   public static IEnumerable<Type> Gather(Assembly assembly) => assembly
     .GetTypes()
